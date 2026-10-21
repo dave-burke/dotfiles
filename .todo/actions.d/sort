@@ -1,0 +1,28 @@
+#!/bin/bash
+
+if [[ $1 == 'usage' ]]; then
+	echo "sort [OPTIONS] [TERM...]"
+	echo "  Sort and display todo.txt using ls formatting. Options:"
+	echo "    -p  priority"
+	echo "    -a  date added"
+	echo "    -d  due date"
+	echo "    -t  tag/project"
+	echo "    -c  context"
+	exit 0
+else
+	shift
+	sort_flags=""
+	while getopts "padtc" opt; do
+		case $opt in
+			p|a|d|t|c) sort_flags="$sort_flags$opt" ;;
+			*) echo "Usage: todo.sh sort [OPTIONS] [TERM...]" >&2; exit 1 ;;
+		esac
+	done
+	shift $((OPTIND - 1))
+
+	if [ -n "$sort_flags" ]; then
+		TODOTXT_SORT_COMMAND="${HOME}/.todo/sort.sh -$sort_flags" todo.sh ls "$@"
+	else
+		todo.sh ls "$@"
+	fi
+fi
