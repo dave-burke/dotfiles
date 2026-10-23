@@ -359,6 +359,21 @@ function t {
 	fi
 }
 
+# Use direnv if available
+if command -v direnv >/dev/null; then
+	eval "$(direnv hook zsh)"
+fi
+
+# Use fnm if available
+if command -v fnm >/dev/null; then
+	# 'quiet' prevents logs on the start of every terminal
+	export FNM_LOGLEVEL=quiet
+	eval "$(fnm env --use-on-cd --version-file-strategy=recursive)"
+	# set back to info so we see logs about the version when we cd into or out of a directory
+	export FNM_LOGLEVEL=info
+
+fi
+
 # Use nice utilities if you have them
 if command -v bat >/dev/null; then
 	alias cat=bat
