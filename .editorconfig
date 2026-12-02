@@ -63,7 +63,7 @@ indent_style = space
 # Kotlin
 [*.{kt,kts}]
 indent_size = 4
-indent_style = tab
+indent_style = space
 
 # Lua
 # http://lua-users.org/wiki/LuaStyleGuide
