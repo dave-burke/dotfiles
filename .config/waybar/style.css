@@ -82,7 +82,8 @@ button:hover {
 #memory,
 #disk,
 #temperature,
-#backlight,
+#custom-backlight,
+#custom-hdr,
 #network,
 #pulseaudio,
 #wireplumber,
@@ -180,8 +181,29 @@ label:focus {
     background-color: #964B00;
 }
 
-#backlight {
+#custom-backlight {
     background-color: #90b1b1;
+}
+
+#custom-backlight.unavailable {
+    background-color: #f53c3c;
+    color: #ffffff;
+}
+
+#custom-hdr {
+    background-color: #59636e;
+    color: #ffffff;
+}
+
+#custom-hdr.enabled {
+    background-color: #2ecc71;
+    color: #000000;
+}
+
+#custom-hdr.unsupported,
+#custom-hdr.unknown {
+    background-color: #90b1b1;
+    color: #000000;
 }
 
 #network {

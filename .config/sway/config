@@ -50,10 +50,10 @@ bindsym $mod+d exec rofi -show drun
 bindsym $mod+z exec morc_menu
 
 # Screen brightness controls
-bindsym XF86MonBrightnessUp exec "$HOME/bin/brightness.sh up; notify-send 'brightness up'"
-bindsym XF86MonBrightnessDown exec "$HOME/bin/brightness.sh down; notify-send 'brightness down'"
-bindsym $mod+Prior exec notify-send -h string:x-canonical-private-synchronous:brightness "Brightness" "$($HOME/bin/brightness.sh up)%"
-bindsym $mod+Next exec notify-send -h string:x-canonical-private-synchronous:brightness "Brightness" "$($HOME/bin/brightness.sh down)%"
+bindsym XF86MonBrightnessUp exec "$HOME/.local/bin/brightness.sh up"
+bindsym XF86MonBrightnessDown exec "$HOME/.local/bin/brightness.sh down"
+bindsym $mod+Prior exec "$HOME/.local/bin/brightness.sh up"
+bindsym $mod+Next exec "$HOME/.local/bin/brightness.sh down"
 
 # Media controls
 bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle

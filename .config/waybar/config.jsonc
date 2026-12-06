@@ -26,7 +26,8 @@
         "memory",
         "disk#root",
         "disk#home",
-        "backlight",
+        "custom/backlight",
+        "custom/hdr",
         //"keyboard-state",
         //"sway/language",
         "battery",
@@ -140,10 +141,26 @@
         "path": "/home",
         "format": "~ {free}"
     },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    "custom/backlight": {
+        // Auto-detects sysfs, brightnessctl, or DDC/CI.
+        "exec": "$HOME/.local/bin/brightness.sh 2>/dev/null | jq -Rc 'tonumber as $p | {text: (($p | tostring) + \"%\"), percentage: $p, class: \"normal\", tooltip: (\"Display brightness: \" + ($p | tostring) + \"%\")}'",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 8,
+        "format": "{text} {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-scroll-up": "$HOME/.local/bin/brightness.sh up",
+        "on-scroll-down": "$HOME/.local/bin/brightness.sh down",
+        "exec-on-event": false
+    },
+    "custom/hdr": {
+        "exec": "$HOME/.config/waybar/hdr-status.sh",
+        "return-type": "json",
+        "format": "{text}",
+        "restart-interval": 5,
+        "tooltip": true
     },
     "battery": {
         "states": {
